@@ -58,8 +58,10 @@ If `--dataset` does not exist yet, `train.py` will automatically generate and sa
 
 - **Dataset:** 10,000 samples (`Train=8,000`, `Val=1,000`, `Test=1,000`), up to 8% strain, 25 k-points/segment
 - **Model:** `BandPredictorGNN` (70,682 parameters)
-- **Best Validation MSE (Epoch 297):** `0.011978`
-- **Final Test MSE:** `0.012074`
+- **Best Validation MSE (Epoch 297):** `0.011978 eV²` (RMSE ≈ `0.110 eV`)
+- **Final Test MSE:** `0.012074 eV²` (RMSE ≈ `0.110 eV`)
+
+> **Units:** Band energies are in eV (tight-binding hopping $t_0 = -2.7$ eV) and are not normalized before training, so the MSE loss is in eV². The RMSE is the typical per-point error of a predicted band energy, compared with a band range of roughly ±8 eV.
 
 ### Sample Strained Graphene & Band Structure
 ![Strained Graphene Sample](assets/cell_3_plot_1.png)
